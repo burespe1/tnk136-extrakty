@@ -6,6 +6,8 @@ from pathlib import Path
 import yaml
 from docx import Document
 from docx.oxml.ns import qn
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from adoc_tabulky import nahrad as adoc_tabulky
 KOREN = Path(__file__).resolve().parents[1]
 SABLONA = KOREN / 'sablona' / 'reference.docx'
 FILTR = KOREN / 'sablona' / 'extrakt.lua'
@@ -54,10 +56,52 @@ def hlavicka(meta):
             for a in (W14 + 'paraId', W14 + 'textId'): x.attrib.pop(a, None)
     return [titul, upoz, tab, vyd, extr]      # ICS se podle metodiky (příloha B) v záhlaví neuvádí
 
-def upravy_tabulek(body):
-    """Tabulky z pandocu: ohraničení, šířka přes celou sazbu (šablona nemá styl Table)."""
+def pevne_sirky(telo):
+    """Pro každou tabulku v md (v pořadí výskytu) poměrné šířky sloupců z <colgroup>, jinak None."""
+    vysledek = []
+    for m in re.finditer(r'(?ms)^<table.*?</table>|^(?:\|.*\n)+', telo):
+        x = m.group(0)
+        if x.startswith('<table'):
+            w = [float(v) for v in re.findall(r'<col style="width:\s*([\d.]+)%', x)]
+            vysledek.append(w or None)
+        elif re.search(r'(?m)^\|[\s:|-]+\|\s*$', x):
+            vysledek.append(None)
+    return vysledek
+
+def hlavicka_tabulky(tbl):
+    """Řádky záhlaví tabulky: šedé pozadí, tučné písmo a silnější spodní čára posledního řádku."""
     from docx.oxml import OxmlElement
-    for tbl in body.iter(qn('w:tbl')):
+    PO = [qn('w:' + x) for x in ('noWrap', 'tcMar', 'textDirection', 'tcFitText', 'vAlign', 'hideMark')]
+    def vloz(pr, el):                             # pořadí prvků v w:tcPr podle schématu
+        for x in pr:
+            if x.tag in PO: x.addprevious(el); return
+        pr.append(el)
+    radky = [tr for tr in tbl.findall(qn('w:tr')) if tr.find(qn('w:trPr') + '/' + qn('w:tblHeader')) is not None]
+    for i, tr in enumerate(radky):
+        for tc in tr.findall(qn('w:tc')):
+            pr = tc.find(qn('w:tcPr'))
+            if pr is None: pr = OxmlElement('w:tcPr'); tc.insert(0, pr)
+            if i == len(radky) - 1 and pr.find(qn('w:tcBorders')) is None:
+                b = OxmlElement('w:tcBorders'); e = OxmlElement('w:bottom')
+                e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '12'); e.set(qn('w:color'), '404040'); b.append(e)
+                vloz(pr, b)
+            if pr.find(qn('w:shd')) is None:
+                shd = OxmlElement('w:shd'); shd.set(qn('w:val'), 'clear'); shd.set(qn('w:color'), 'auto'); shd.set(qn('w:fill'), 'D9D9D9')
+                vloz(pr, shd)
+            for r in tc.iter(qn('w:r')):
+                rpr = r.find(qn('w:rPr'))
+                if rpr is None: rpr = OxmlElement('w:rPr'); r.insert(0, rpr)
+                if rpr.find(qn('w:b')) is None:
+                    pred = [x for x in rpr if x.tag in (qn('w:rStyle'), qn('w:rFonts'))]
+                    bb = OxmlElement('w:b')
+                    pred[-1].addnext(bb) if pred else rpr.insert(0, bb)
+
+def upravy_tabulek(body, pevne=()):
+    """Tabulky z pandocu: ohraničení, šířka přes celou sazbu (šablona nemá styl Table),
+    šířky sloupců (zadané v md, jinak podle obsahu) a zvýraznění záhlaví."""
+    from docx.oxml import OxmlElement
+    pevne = list(pevne)
+    for poradi, tbl in enumerate(body.iter(qn('w:tbl'))):
         pr = tbl.find(qn('w:tblPr'))
         if pr is None or pr.find(qn('w:tblBorders')) is not None: continue
         st = pr.find(qn('w:tblStyle'))
@@ -68,9 +112,10 @@ def upravy_tabulek(body):
             e = OxmlElement(f'w:{strana}'); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:color'), '808080')
             b.append(e)
         w.addnext(b)
-        sirky_sloupcu(tbl, body)
+        sirky_sloupcu(tbl, body, pevne[poradi] if poradi < len(pevne) else None)
+        hlavicka_tabulky(tbl)
 
-def sirky_sloupcu(tbl, body):
+def sirky_sloupcu(tbl, body, pomer=None):
     """Šířky sloupců podle obsahu: každý sloupec aspoň na nejdelší slovo, zbytek sazby
     poměrně podle délky textu (pandoc je bere z délky pomlček v md, což dává úzké sloupce)."""
     from docx.oxml import OxmlElement
@@ -97,8 +142,12 @@ def sirky_sloupcu(tbl, body):
                     slovo[j] = max(slovo[j], znaku); nejdelsi[j] = max(nejdelsi[j], znaku)
             j += k
     ZNAK = 125                                    # přibližná šířka znaku v twipech (Arial 10 pt)
+    if pomer and len(pomer) == n:                 # šířky zadané v md (cols v adoc-table, <colgroup>)
+        sirky = [int(celkem * p / sum(pomer)) for p in pomer]
     minimum = [min(s, 25) * ZNAK + 330 for s in slovo]
-    if sum(minimum) >= celkem:                    # nevejde se: dlouhým textům víc místa než jednotlivým slovům
+    if pomer and len(pomer) == n:
+        pass
+    elif sum(minimum) >= celkem:                    # nevejde se: dlouhým textům víc místa než jednotlivým slovům
         vahy = [max(min(s, 15), 3 * d ** 0.5) for s, d in zip(slovo, nejdelsi)]
         sirky = [int(celkem * v / sum(vahy)) for v in vahy]
     else:
@@ -178,6 +227,8 @@ def preved(md: Path, pdf: bool = True):
     _, fm, telo = text.split('---', 2)
     meta = yaml.safe_load(fm)
     # HTML tabulky (sloučené buňky) jako jeden surový blok, filtr je převede na tabulku Wordu
+    telo = adoc_tabulky(telo)                     # ```adoc-table → HTML tabulka
+    pevne = pevne_sirky(telo)
     telo = re.sub(r'(?ms)^<table.*?</table>\s*$', lambda m: '\n```{=html}\n' + m.group(0).strip() + '\n```\n', telo)
     telo = horni_dolni_indexy(telo)
     explicitni = [bool(m.group(1)) and ('width' in m.group(1) or 'height' in m.group(1))
@@ -192,7 +243,7 @@ def preved(md: Path, pdf: bool = True):
                     '--shift-heading-level-by=-1', '--syntax-highlighting=tango', '--resource-path', str(md.parent), '-o', str(docx)], check=True)
     d = Document(str(docx)); body = d.element.body
     velikosti_obrazku(body, explicitni)
-    upravy_tabulek(body)
+    upravy_tabulek(body, pevne)
     prvni = next(body.iterchildren())
     for e in hlavicka(meta): prvni.addprevious(e)
     mezery(d)

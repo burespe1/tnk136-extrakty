@@ -42,7 +42,12 @@ Extrakty z technických norem ITS pro TNK 136 (Petr Bureš). Repozitář: GitHub
   `**Obr. N** text (obr. X popisovaného dokumentu)` pod obrázkem, `**Tab. N** …` nad tabulkou, `**Výpis N** …` pod blokem kódu;
   na každý prvek odkaz v textu („na obrázku 1“, „v tabulce 1“, „ve výpisu 1“).
   **Výpis kódu je text**, ne obrázek: blok ```` ```xml ````, ```` ```dtd ````, ```` ```asn1 ```` (zvýraznění syntaxe), pseudokód TPEG bez jazyka.
-  **Tabulka je tabulka** (pipe, se sloučenými buňkami HTML); obrázek tabulky jen u složitých (piktogramy, diagram v buňce).
+  **Tabulka je tabulka**: jednoduchá jako pipe tabulka, se sloučenými buňkami, zarovnáním, víceřádkovým záhlavím nebo
+  pevnými šířkami sloupců jako blok ```` ```adoc-table ```` v syntaxi AsciiDoc (`[cols="2,^1,4",options="header",hrows=2]`,
+  `|===`, `2+|` colspan, `.2+|` rowspan, `^` `<` `>` zarovnání, `h|` záhlaví řádku; podrobnosti `skripty/adoc_tabulky.py`),
+  starší tabulky v HTML zůstávají platné; obrázek tabulky jen u složitých (piktogramy, diagram v buňce).
+  Záhlaví tabulek md2docx zvýrazní (šedé pozadí, tučně). Po návratu připomínek z Wordu (`pripominky.py`) se tabulka
+  vrátí jako pipe/HTML – adoc-table je pak třeba obnovit z gitu.
   Přečíslování a odkazy: `python skripty/precisluj.py SOUBOR.md [--nahled]`.
 - **Metodika** v `metodika/` (přílohy A–F v0.2, `Extrakt_šablona.docx`) odpovídá této struktuře.
 - **Texty norem nepatří do repozitáře** (autorská práva) – jsou v `C:\work-AI\tnk\normy\docs`.

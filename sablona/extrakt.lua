@@ -36,6 +36,7 @@ end
 -- Tabulky převedené z Wordu mají často prázdný řádek záhlaví a skutečné záhlaví
 -- v prvním řádku těla; ten se přesune do záhlaví.
 function Table(tbl)
+  if tbl.attr and tbl.attr.classes and tbl.attr.classes:includes('bez-hlavicky') then return tbl end
   local hlava = tbl.head.rows
   local prazdna = true
   for _, r in ipairs(hlava) do
