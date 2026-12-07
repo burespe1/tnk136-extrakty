@@ -18,9 +18,10 @@ NAZVY_WG = {
     "TC278WG4": "WG4 – Dopravní a cestovní informace (TTI)",
     "TC278WG5": "WG5 – Elektronický výběr poplatků (EFC)",
     "TC278WG7": "WG7 – Geografické datové soubory a určování polohy",
+    "TC278WG8": "WG8 – Silniční dopravní data (DATEX II)",
     "TC278WG12": "WG12 – Automatická identifikace vozidel a zařízení (AVI/AEI)",
 }
-PORADI_WG = ["TC278WG4", "TC278WG5", "TC278WG7", "TC278WG12"]
+PORADI_WG = ["TC278WG4", "TC278WG5", "TC278WG7", "TC278WG8", "TC278WG12"]
 
 
 def radek(z: dict) -> str:

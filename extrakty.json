@@ -1,5 +1,5 @@
 {
-  "vygenerovano": "2026-11-27",
+  "vygenerovano": "2026-12-07",
   "extrakty": [
     {
       "kod": "14814",
@@ -1011,6 +1011,42 @@
       "stran": 52,
       "zpracovano": 2010,
       "md": "extrakty/TC278WG7/24099_2011.md"
+    },
+    {
+      "kod": "16157-11",
+      "wg": "TC278WG8",
+      "typ": "technická specifikace CEN",
+      "oznaceni": "CEN/TS 16157-11",
+      "nazev": "Inteligentní dopravní systémy – Specifikace výměnného formátu DATEX II pro řízení dopravy a dopravní informace – Část 11: Publikace strojově interpretovatelných dopravních opatření",
+      "vydani": 2025,
+      "stran": 169,
+      "zpracovano": 2026,
+      "ics": "ICS 35.240.60",
+      "md": "extrakty/TC278WG8/16157-11_2025.md"
+    },
+    {
+      "kod": "16157-13",
+      "wg": "TC278WG8",
+      "typ": "technická specifikace CEN",
+      "oznaceni": "CEN/TS 16157-13",
+      "nazev": "Inteligentní dopravní systémy – Specifikace výměnného formátu DATEX II pro řízení dopravy a dopravní informace – Část 13: Publikace stavu a poruch zařízení",
+      "vydani": 2025,
+      "stran": 67,
+      "zpracovano": 2026,
+      "ics": "ICS 35.240.60",
+      "md": "extrakty/TC278WG8/16157-13_2025.md"
+    },
+    {
+      "kod": "16157-15",
+      "wg": "TC278WG8",
+      "typ": "technická specifikace CEN",
+      "oznaceni": "CEN/TS 16157-15",
+      "nazev": "Inteligentní dopravní systémy – Specifikace výměnného formátu DATEX II pro řízení dopravy a dopravní informace – Část 15: Mapování na schéma JSON",
+      "vydani": 2026,
+      "stran": 22,
+      "zpracovano": 2026,
+      "ics": "ICS 03.220.20; 35.240.60",
+      "md": "extrakty/TC278WG8/16157-15_2026.md"
     }
   ]
 }

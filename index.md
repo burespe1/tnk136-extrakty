@@ -3,7 +3,7 @@
 Přehled extraktů z technických norem pro ITS. Sloupec **Norma** uvádí popisované
 vydání ISO/CEN, sloupec **Extrakt** rok zpracování (a poslední věcné úpravy) extraktu.
 
-Soubor je generovaný skriptem `skripty/gen-index.py`, naposledy 2026-11-27.
+Soubor je generovaný skriptem `skripty/gen-index.py`, naposledy 2026-12-07.
 Needituj ho ručně – změny se při příštím běhu ztratí.
 
 ## WG4 – Dopravní a cestovní informace (TTI)
@@ -93,6 +93,14 @@ Needituj ho ručně – změny se při příštím běhu ztratí.
 | ISO/TS 22726-1:2025 |  | Inteligentní dopravní systémy – Specifikace dynamických dat a mapové databáze pro aplikace propojených a automatizovaných systémů řízení – Část 1: Architektura a logický datový model pro harmonizaci statických mapových dat | 2025 | [22726-1_2025.md](extrakty/TC278WG7/22726-1_2025.md) |
 | ISO 24099:2011 |  | Struktura a protokol pro poskytování dat navigace | 2010 | [24099_2011.md](extrakty/TC278WG7/24099_2011.md) |
 
+## WG8 – Silniční dopravní data (DATEX II)
+
+| Norma | Zkratka | Název | Extrakt | Markdown |
+|---|---|---|---|---|
+| CEN/TS 16157-11:2025 |  | Inteligentní dopravní systémy – Specifikace výměnného formátu DATEX II pro řízení dopravy a dopravní informace – Část 11: Publikace strojově interpretovatelných dopravních opatření | 2026 | [16157-11_2025.md](extrakty/TC278WG8/16157-11_2025.md) |
+| CEN/TS 16157-13:2025 |  | Inteligentní dopravní systémy – Specifikace výměnného formátu DATEX II pro řízení dopravy a dopravní informace – Část 13: Publikace stavu a poruch zařízení | 2026 | [16157-13_2025.md](extrakty/TC278WG8/16157-13_2025.md) |
+| CEN/TS 16157-15:2026 |  | Inteligentní dopravní systémy – Specifikace výměnného formátu DATEX II pro řízení dopravy a dopravní informace – Část 15: Mapování na schéma JSON | 2026 | [16157-15_2026.md](extrakty/TC278WG8/16157-15_2026.md) |
+
 ## WG12 – Automatická identifikace vozidel a zařízení (AVI/AEI)
 
 | Norma | Zkratka | Název | Extrakt | Markdown |
@@ -114,4 +122,4 @@ Needituj ho ručně – změny se při příštím běhu ztratí.
 
 ---
 
-Celkem 86 extraktů.
+Celkem 89 extraktů.
