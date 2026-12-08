@@ -1,5 +1,5 @@
 {
-  "vygenerovano": "2026-12-07",
+  "vygenerovano": "2026-12-08",
   "extrakty": [
     {
       "kod": "14814",
@@ -58,6 +58,7 @@
       "vydani": 2005,
       "stran": 38,
       "zpracovano": 2008,
+      "upraveno": 2026,
       "ics": "ICS 03.220.01, 35.240.60",
       "md": "extrakty/TC278WG12/17261_2005.md"
     },
@@ -153,6 +154,7 @@
       "vydani": 2008,
       "stran": 38,
       "zpracovano": 2010,
+      "upraveno": 2026,
       "ics": "ICS 03.220.20, 35.240.60",
       "md": "extrakty/TC278WG12/24534-5_2008.md"
     },

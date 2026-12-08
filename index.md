@@ -3,7 +3,7 @@
 Přehled extraktů z technických norem pro ITS. Sloupec **Norma** uvádí popisované
 vydání ISO/CEN, sloupec **Extrakt** rok zpracování (a poslední věcné úpravy) extraktu.
 
-Soubor je generovaný skriptem `skripty/gen-index.py`, naposledy 2026-12-07.
+Soubor je generovaný skriptem `skripty/gen-index.py`, naposledy 2026-12-08.
 Needituj ho ručně – změny se při příštím běhu ztratí.
 
 ## WG4 – Dopravní a cestovní informace (TTI)
@@ -109,7 +109,7 @@ Needituj ho ručně – změny se při příštím běhu ztratí.
 | EN ISO 14815:2005 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Specifikace systému | 2008 | [14815_2005.md](extrakty/TC278WG12/14815_2005.md) |
 | EN ISO 14816:2005 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Číslování a struktura dat | 2008 | [14816_2005.md](extrakty/TC278WG12/14816_2005.md) |
 | EN 16312:2013 |  | Inteligentní dopravní systémy – Automatická identifikace vozidel, zařízení a nákladů (AVI/AEI) – Aplikační profil interoperability AVI/AEI a identifikace elektronické registrace (ERI) pomocí vyhrazeného spojení krátkého dosahu | 2013 | [16312_2013.md](extrakty/TC278WG12/16312_2013.md) |
-| CEN ISO/TS 17261:2005 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Intermodální/multimodální přeprava – Architektura a terminologie | 2008 | [17261_2005.md](extrakty/TC278WG12/17261_2005.md) |
+| CEN ISO/TS 17261:2005 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Intermodální/multimodální přeprava – Architektura a terminologie | 2008 (akt. 2026) | [17261_2005.md](extrakty/TC278WG12/17261_2005.md) |
 | CEN ISO/TS 17262:2003 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Intermodální/multimodální přeprava – Číslování a struktura dat | 2008 | [17262_2003.md](extrakty/TC278WG12/17262_2003.md) |
 | CEN ISO/TS 17263:2003 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Intermodální/multimodální přeprava – Specifikace systému | 2008 | [17263_2003.md](extrakty/TC278WG12/17263_2003.md) |
 | EN ISO 17264:2009 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Intermodální/multimodální přeprava – Rozhraní | 2008 | [17264_2009.md](extrakty/TC278WG12/17264_2009.md) |
@@ -117,7 +117,7 @@ Needituj ho ručně – změny se při příštím běhu ztratí.
 | EN ISO 24534-2:2010 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Identifikace elektronické registrace (ERI) vozidel – Část 2: Provozní požadavky | 2010 | [24534-2_2010.md](extrakty/TC278WG12/24534-2_2010.md) |
 | EN ISO 24534-3:2010 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Identifikace elektronické registrace (ERI) vozidel – Část 3: Data o vozidle | 2010 | [24534-3_2010.md](extrakty/TC278WG12/24534-3_2010.md) |
 | EN ISO 24534-4:2010 |  | Dopravní telematika – Automatická identifikace vozidel, zařízení a nákladů – Identifikace elektronické registrace (ERI) vozidel – Část 4: Zabezpečení aplikační vrstvy použitím asymetrického šifrování | 2010 | [24534-4_2010.md](extrakty/TC278WG12/24534-4_2010.md) |
-| ISO/TS 24534-5:2008 |  | Automatická identifikace vozidel, zařízení a nákladů – elektronická identifikace vozidel – Část 5: Symetrické šifrování pro zabezpečenou komunikaci | 2010 | [24534-5_2008.md](extrakty/TC278WG12/24534-5_2008.md) |
+| ISO/TS 24534-5:2008 |  | Automatická identifikace vozidel, zařízení a nákladů – elektronická identifikace vozidel – Část 5: Symetrické šifrování pro zabezpečenou komunikaci | 2010 (akt. 2026) | [24534-5_2008.md](extrakty/TC278WG12/24534-5_2008.md) |
 | ISO 24535:2007 |  | Inteligentní dopravní systémy – Automatická identifikace vozidel, zařízení a nákladů – Základní identifikace elektronické registrace (ERI) | 2010 | [24535_2007.md](extrakty/TC278WG12/24535_2007.md) |
 
 ---
